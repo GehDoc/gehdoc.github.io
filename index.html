@@ -10,11 +10,11 @@
     <!-- Basic Meta Tags -->
     <meta
       name="description"
-      content="Official portfolio of GehDoc. Explore open-source software including SVG to Video (animated SVG &amp; Lottie JSON to MP4/WebM/GIF/APNG), Quick Tripper, and developer tools."
+      content="Official personal site of GehDoc. Discover featured open-source software like SVG to Video—convert animated SVG (CSS &amp; SMIL) and Lottie (.json) animations into MP4, WebM, APNG, and GIF."
     />
     <meta
       name="keywords"
-      content="GehDoc, SVG to Video, Lottie to Video, Lottie JSON to MP4, convert SVG to MP4, WebM, GIF converter, MCP server, Quick Tripper, open source developer"
+      content="GehDoc, SVG to Video, Lottie to Video, Lottie JSON to MP4, convert SVG to MP4, SVG animation to WebM, GIF converter, MCP server, open source developer"
     />
     <meta name="author" content="GehDoc" />
     <meta name="robots" content="index, follow" />
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="GehDoc | Developer Profile &amp; SVG / Lottie to Video" />
     <meta
       name="twitter:description"
-      content="Discover SVG to Video (now with Lottie JSON support), Quick Tripper, and open-source developer tools by GehDoc."
+      content="Discover SVG to Video (with CSS/SMIL SVG and Lottie JSON support) and developer tools built by GehDoc on GitHub."
     />
     <meta name="twitter:image" content="https://github.com/gehdoc.png" />
 
@@ -75,19 +75,6 @@
               "@id": "https://gehdoc.github.io/#person"
             },
             "codeRepository": "https://github.com/gehdoc/svg-to-video"
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://gehdoc.github.io/quick-tripper/#software",
-            "name": "Quick Tripper",
-            "operatingSystem": "Web",
-            "applicationCategory": "TravelApplication",
-            "description": "Privacy-first, zero-backend travel companion for generating AI itineraries with interactive Google Maps and sharing via ultra-compressed URLs.",
-            "url": "https://gehdoc.github.io/quick-tripper/",
-            "author": {
-              "@id": "https://gehdoc.github.io/#person"
-            },
-            "codeRepository": "https://github.com/gehdoc/quick-tripper"
           }
         ]
       }
@@ -98,7 +85,6 @@
         --bg: #0b1120;
         --bg-glow: rgba(56, 189, 248, 0.14);
         --panel: #111827;
-        --card: rgba(255, 255, 255, 0.025);
         --card-featured: linear-gradient(
           135deg,
           rgba(56, 189, 248, 0.09) 0%,
@@ -140,7 +126,7 @@
       }
 
       .container {
-        width: min(880px, 100%);
+        width: min(780px, 100%);
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 20px;
@@ -343,46 +329,9 @@
         gap: 10px;
       }
 
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-      }
-
-      .project-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
-        transition: border-color 0.2s ease;
-      }
-
-      .project-card:hover {
-        border-color: rgba(125, 211, 252, 0.35);
-      }
-
-      .project-card h3 {
-        margin: 0 0 8px;
-        font-size: 1.1rem;
-      }
-
-      .project-card p {
-        margin: 0 0 12px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .project-card .tags {
-        margin-bottom: 0;
-      }
-
       footer.more-projects {
         border-top: 1px solid var(--border);
-        margin-top: 32px;
+        margin-top: 28px;
         padding-top: 24px;
         display: flex;
         flex-wrap: wrap;
@@ -408,8 +357,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .btn,
-        .heart-icon,
-        .project-card {
+        .heart-icon {
           transition: none;
         }
         .btn:hover {
@@ -462,7 +410,7 @@
                 d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z"
               ></path>
             </svg>
-            <span>Sponsor</span>
+            <span>Sponsor on GitHub</span>
           </a>
         </nav>
       </header>
@@ -520,107 +468,26 @@
                   d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
                 ></path>
               </svg>
-              <span>View Repository</span>
+              <span>View on GitHub</span>
             </a>
           </div>
         </article>
       </section>
 
-      <section class="section" aria-labelledby="projects-heading">
-        <h2 id="projects-heading" class="section-heading">More Projects</h2>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div>
-              <h3>Quick Tripper</h3>
-              <p>
-                Privacy-first, zero-backend travel companion. Generate AI itineraries with
-                interactive Google Maps and share them via ultra-compressed URLs.
-              </p>
-              <ul class="tags" aria-label="Quick Tripper tags">
-                <li class="tag">Zero-Backend</li>
-                <li class="tag">Google Maps</li>
-              </ul>
-            </div>
-            <div class="actions">
-              <a
-                href="https://gehdoc.github.io/quick-tripper/?utm_source=github_pages_profile&utm_medium=project_card&utm_campaign=portfolio"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-primary"
-              >
-                <span>Live App →</span>
-              </a>
-              <a
-                href="https://github.com/gehdoc/quick-tripper"
-                target="_blank"
-                rel="noopener"
-                class="btn"
-              >
-                <span>Source</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <h3>VS Code Textile Preview</h3>
-              <p>
-                Rich Textile markup language support for Visual Studio Code with synchronized
-                side-by-side preview, code folding, syntax highlighting, and headline completion.
-              </p>
-              <ul class="tags" aria-label="VS Code Textile Preview tags">
-                <li class="tag">VS Code Extension</li>
-                <li class="tag">Textile</li>
-              </ul>
-            </div>
-            <div class="actions">
-              <a
-                href="https://github.com/gehdoc/vscode-textile-preview"
-                target="_blank"
-                rel="noopener"
-                class="btn"
-              >
-                <span>View on GitHub →</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <h3>SFR TV Box Remote</h3>
-              <p>
-                Home Assistant integration for Full-IP control of SFR TV set-top boxes (LaBox, STB7,
-                and STB8) directly over the local network.
-              </p>
-              <ul class="tags" aria-label="SFR TV Box Remote tags">
-                <li class="tag">Home Assistant</li>
-                <li class="tag">Smart Home</li>
-              </ul>
-            </div>
-            <div class="actions">
-              <a
-                href="https://github.com/gehdoc/sfr-tv-box-remote"
-                target="_blank"
-                rel="noopener"
-                class="btn"
-              >
-                <span>View on GitHub →</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <footer class="more-projects">
-        <p>Looking for more developer tools and open-source experiments?</p>
+        <p>Looking for more developer tools and open-source projects?</p>
         <a
           href="https://github.com/gehdoc?tab=repositories"
           target="_blank"
           rel="noopener"
           class="btn"
         >
-          Explore all repositories on GitHub →
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+            ></path>
+          </svg>
+          <span>All Repositories on GitHub</span>
         </a>
       </footer>
     </main>
