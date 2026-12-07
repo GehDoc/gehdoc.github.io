@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Page Title (Target: 50-60 Characters) -->
-    <title>GehDoc | Developer &amp; Animated SVG to Video Converter</title>
+    <title>GehDoc | Developer &amp; SVG / Lottie to Video Tools</title>
 
     <!-- Basic Meta Tags -->
     <meta
       name="description"
-      content="Official personal site of GehDoc. Discover featured open-source software like SVG to Video (MP4/WebM/GIF converter with CLI & MCP support) and explore all GitHub projects."
+      content="Official portfolio of GehDoc. Explore open-source software including SVG to Video (animated SVG &amp; Lottie JSON to MP4/WebM/GIF/APNG), Quick Tripper, and developer tools."
     />
     <meta
       name="keywords"
-      content="GehDoc, SVG to Video, convert SVG to MP4, SVG animation to WebM, GIF converter, MCP server, open source developer"
+      content="GehDoc, SVG to Video, Lottie to Video, Lottie JSON to MP4, convert SVG to MP4, WebM, GIF converter, MCP server, Quick Tripper, open source developer"
     />
     <meta name="author" content="GehDoc" />
     <meta name="robots" content="index, follow" />
@@ -26,12 +26,15 @@
     <link rel="icon" type="image/png" href="https://github.com/gehdoc.png" />
     <link rel="apple-touch-icon" href="https://github.com/gehdoc.png" />
 
-    <!-- Open Graph Meta Tags (For Facebook, LinkedIn, Discord previews) -->
+    <!-- Open Graph Meta Tags -->
     <meta property="og:site_name" content="GehDoc Portfolio" />
-    <meta property="og:title" content="GehDoc | Developer Profile & SVG to Video Tools" />
+    <meta
+      property="og:title"
+      content="GehDoc | Developer Profile &amp; SVG / Lottie to Video Tools"
+    />
     <meta
       property="og:description"
-      content="Explore open-source tools by GehDoc, featuring SVG to Video—a converter for CSS & SMIL animations to MP4, WebM, and GIF."
+      content="Explore open-source tools by GehDoc, featuring SVG to Video—convert animated SVG (CSS &amp; SMIL) and Lottie (.json) animations into MP4, WebM, APNG, and GIF."
     />
     <meta property="og:image" content="https://github.com/gehdoc.png" />
     <meta property="og:url" content="https://gehdoc.github.io/" />
@@ -39,10 +42,10 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="GehDoc | Developer Profile & SVG to Video Converter" />
+    <meta name="twitter:title" content="GehDoc | Developer Profile &amp; SVG / Lottie to Video" />
     <meta
       name="twitter:description"
-      content="Discover SVG to Video and developer tools built by GehDoc on GitHub."
+      content="Discover SVG to Video (now with Lottie JSON support), Quick Tripper, and open-source developer tools by GehDoc."
     />
     <meta name="twitter:image" content="https://github.com/gehdoc.png" />
 
@@ -66,12 +69,25 @@
             "name": "SVG to Video",
             "operatingSystem": "Cross-platform",
             "applicationCategory": "DeveloperApplication",
-            "description": "Professional animated SVG (CSS & SMIL) to Video (MP4/WebM/MKV/MOV) and Animated Image (aPNG/GIF) converter featuring frame-accurate rendering, CLI automation, and MCP integration.",
+            "description": "Frame-accurate converter for animated SVG (CSS & SMIL) and Lottie (.json) animations to Video (MP4/WebM/MKV/MOV) and Animated Image (APNG/GIF), with serverless Web Studio, CLI automation, and MCP server integration.",
             "url": "https://gehdoc.github.io/svg-to-video/",
             "author": {
               "@id": "https://gehdoc.github.io/#person"
             },
             "codeRepository": "https://github.com/gehdoc/svg-to-video"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://gehdoc.github.io/quick-tripper/#software",
+            "name": "Quick Tripper",
+            "operatingSystem": "Web",
+            "applicationCategory": "TravelApplication",
+            "description": "Privacy-first, zero-backend travel companion for generating AI itineraries with interactive Google Maps and sharing via ultra-compressed URLs.",
+            "url": "https://gehdoc.github.io/quick-tripper/",
+            "author": {
+              "@id": "https://gehdoc.github.io/#person"
+            },
+            "codeRepository": "https://github.com/gehdoc/quick-tripper"
           }
         ]
       }
@@ -79,204 +95,532 @@
 
     <style>
       :root {
-        --bg: #0f172a;
+        --bg: #0b1120;
+        --bg-glow: rgba(56, 189, 248, 0.14);
         --panel: #111827;
-        --text: #e5e7eb;
-        --muted: #9ca3af;
+        --card: rgba(255, 255, 255, 0.025);
+        --card-featured: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.09) 0%,
+          rgba(17, 24, 39, 0.9) 65%
+        );
+        --text: #f1f5f9;
+        --muted: #94a3b8;
         --accent: #7dd3fc;
-        --sponsor: #f43f5e;
-        --border: rgba(255, 255, 255, 0.08);
+        --accent-strong: #38bdf8;
+        --sponsor: #fb7185;
+        --badge-bg: rgba(125, 211, 252, 0.1);
+        --badge-border: rgba(125, 211, 252, 0.25);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(125, 211, 252, 0.55);
       }
+
       * {
         box-sizing: border-box;
       }
+
       body {
         margin: 0;
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: var(--bg);
+        background:
+          radial-gradient(circle at 18% 12%, var(--bg-glow), transparent 42%),
+          radial-gradient(circle at 82% 85%, rgba(244, 63, 94, 0.08), transparent 40%), var(--bg);
         color: var(--text);
-        font-family: Arial, Helvetica, sans-serif;
-        padding: 32px;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.6;
+        padding: 32px 20px;
       }
+
       .container {
-        width: min(760px, 100%);
+        width: min(880px, 100%);
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 32px 28px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        border-radius: 20px;
+        padding: 36px 32px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       }
-      header {
+
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .identity {
         display: flex;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 8px;
+        gap: 18px;
       }
+
       .avatar {
-        width: 64px;
-        height: 64px;
+        width: 72px;
+        height: 72px;
         border-radius: 50%;
         border: 2px solid var(--accent);
+        background: var(--bg);
+        flex-shrink: 0;
       }
-      .label {
+
+      .eyebrow {
         margin: 0 0 4px;
         color: var(--accent);
-        font-size: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
+
       h1 {
         margin: 0;
-        font-size: clamp(2rem, 4vw, 3rem);
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
       }
+
+      .tagline {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
       nav.links {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        margin: 24px 0 32px;
+        gap: 10px;
       }
-      a {
+
+      .btn {
         color: var(--text);
         text-decoration: none;
         border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.02);
-        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 10px 15px;
         border-radius: 10px;
+        font-size: 0.92rem;
+        font-weight: 500;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        transition: all 0.2s ease;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease,
+          transform 0.15s ease;
       }
-      a:hover {
-        border-color: rgba(125, 211, 252, 0.6);
-        background: rgba(125, 211, 252, 0.05);
+
+      .btn:hover {
+        border-color: var(--border-hover);
+        background: rgba(125, 211, 252, 0.08);
+        transform: translateY(-1px);
       }
-      a.btn-sponsor:hover {
-        border-color: rgba(244, 63, 94, 0.6);
-        background: rgba(244, 63, 94, 0.08);
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
       }
+
+      .btn-primary {
+        border-color: rgba(125, 211, 252, 0.45);
+        background: rgba(56, 189, 248, 0.14);
+      }
+
+      .btn-primary:hover {
+        background: rgba(56, 189, 248, 0.22);
+      }
+
+      .btn-sponsor:hover {
+        border-color: rgba(251, 113, 133, 0.65);
+        background: rgba(251, 113, 133, 0.1);
+      }
+
       .btn-icon {
         width: 16px;
         height: 16px;
         flex-shrink: 0;
         display: block;
       }
+
       .heart-icon {
         color: var(--sponsor);
         transition: transform 0.2s ease;
       }
-      a.btn-sponsor:hover .heart-icon {
+
+      .btn-sponsor:hover .heart-icon {
         transform: scale(1.15);
       }
+
       .favicon-icon {
         border-radius: 3px;
         object-fit: contain;
       }
-      .project {
-        border-top: 1px solid var(--border);
-        padding-top: 24px;
+
+      .section {
+        margin-top: 28px;
       }
-      h2 {
-        margin: 0 0 12px;
-        font-size: 1.5rem;
-      }
-      p {
-        margin: 0 0 16px;
+
+      .section-heading {
+        margin: 0 0 14px;
         color: var(--muted);
-        line-height: 1.7;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
       }
-      .project-links {
+
+      .featured-card {
+        background: var(--card-featured);
+        border: 1px solid rgba(125, 211, 252, 0.25);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      .featured-header {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 16px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
       }
+
+      h3.featured-title {
+        margin: 0;
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+      }
+
+      .pill-new {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--badge-bg);
+        border: 1px solid var(--badge-border);
+      }
+
+      .description {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tag {
+        font-size: 0.78rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 3px 9px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .project-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        transition: border-color 0.2s ease;
+      }
+
+      .project-card:hover {
+        border-color: rgba(125, 211, 252, 0.35);
+      }
+
+      .project-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+      }
+
+      .project-card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .project-card .tags {
+        margin-bottom: 0;
+      }
+
       footer.more-projects {
         border-top: 1px solid var(--border);
         margin-top: 32px;
         padding-top: 24px;
-        text-align: center;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      footer.more-projects p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 24px 20px;
+        }
+        .featured-card {
+          padding: 20px 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .heart-icon,
+        .project-card {
+          transition: none;
+        }
+        .btn:hover {
+          transform: none;
+        }
       }
     </style>
   </head>
   <body>
     <main class="container">
-      <header>
-        <img src="https://github.com/gehdoc.png" alt="GehDoc Avatar" class="avatar" />
-        <div>
-          <p class="label">GitHub Pages Profile</p>
-          <h1>GehDoc</h1>
+      <header class="hero">
+        <div class="identity">
+          <img
+            src="https://github.com/gehdoc.png"
+            alt="GehDoc Avatar"
+            width="72"
+            height="72"
+            class="avatar"
+          />
+          <div>
+            <p class="eyebrow">Open-Source Developer</p>
+            <h1>GehDoc</h1>
+            <p class="tagline">Media rendering pipelines, developer tools &amp; web apps</p>
+          </div>
         </div>
-      </header>
 
-      <nav class="links" aria-label="Main navigation links">
-        <a href="https://github.com/gehdoc" target="_blank" rel="noopener">
-          <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path
-              d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
-            ></path>
-          </svg>
-          <span>GitHub Profile</span>
-        </a>
-
-        <a
-          href="https://github.com/sponsors/gehdoc"
-          target="_blank"
-          rel="noopener"
-          class="btn-sponsor"
-        >
-          <svg
-            class="btn-icon heart-icon"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z"
-            ></path>
-          </svg>
-          <span>Sponsor on GitHub</span>
-        </a>
-      </nav>
-
-      <article class="project">
-        <h2>Featured Project: SVG to Video</h2>
-        <p>
-          <strong>SVG to Video</strong> is a professional converter for turning animated vector
-          graphics (CSS &amp; SMIL animations) into MP4, WebM, MKV, MOV, aPNG, and GIF formats.
-          Features frame-accurate rendering, CLI automation, and Model Context Protocol (MCP) server
-          integration.
-        </p>
-        <div class="project-links">
-          <a
-            href="https://gehdoc.github.io/svg-to-video/?utm_source=github_pages_profile&utm_medium=featured_project&utm_campaign=portfolio"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="https://gehdoc.github.io/svg-to-video/favicon.svg"
-              alt=""
-              class="btn-icon favicon-icon"
-            />
-            <span>Try Live Demo →</span>
-          </a>
-          <a href="https://github.com/gehdoc/svg-to-video" target="_blank" rel="noopener">
+        <nav class="links" aria-label="Main profile links">
+          <a href="https://github.com/gehdoc" target="_blank" rel="noopener" class="btn">
             <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path
                 d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
               ></path>
             </svg>
-            <span>View Repository on GitHub</span>
+            <span>GitHub Profile</span>
           </a>
+
+          <a
+            href="https://github.com/sponsors/gehdoc"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-sponsor"
+          >
+            <svg
+              class="btn-icon heart-icon"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z"
+              ></path>
+            </svg>
+            <span>Sponsor</span>
+          </a>
+        </nav>
+      </header>
+
+      <section class="section" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="section-heading">Featured Project</h2>
+
+        <article class="featured-card">
+          <div class="featured-header">
+            <h3 class="featured-title">SVG to Video</h3>
+            <span class="pill-new">Now adding Lottie (.json) support</span>
+          </div>
+
+          <p class="description">
+            <strong>SVG to Video</strong> converts animated vector graphics (<strong>CSS</strong>
+            &amp; <strong>SMIL</strong> SVG) and
+            <strong>Lottie (<code>.json</code>)</strong> animations into
+            <strong>MP4, WebM, MKV, MOV, APNG, and GIF</strong>. Built around a frame-accurate
+            rendering pipeline with a serverless Web Studio, CLI automation, and Model Context
+            Protocol (MCP) server integration.
+          </p>
+
+          <ul class="tags" aria-label="SVG to Video capabilities">
+            <li class="tag">SVG (CSS &amp; SMIL)</li>
+            <li class="tag">Lottie (.json)</li>
+            <li class="tag">Web Studio</li>
+            <li class="tag">CLI &amp; MCP Server</li>
+            <li class="tag">MP4 / WebM / GIF / APNG</li>
+          </ul>
+
+          <div class="actions">
+            <a
+              href="https://gehdoc.github.io/svg-to-video/?utm_source=github_pages_profile&utm_medium=featured_project&utm_campaign=portfolio"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
+              <img
+                src="https://gehdoc.github.io/svg-to-video/favicon.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="btn-icon favicon-icon"
+              />
+              <span>Try Web Studio →</span>
+            </a>
+            <a
+              href="https://github.com/gehdoc/svg-to-video"
+              target="_blank"
+              rel="noopener"
+              class="btn"
+            >
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                ></path>
+              </svg>
+              <span>View Repository</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="section-heading">More Projects</h2>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div>
+              <h3>Quick Tripper</h3>
+              <p>
+                Privacy-first, zero-backend travel companion. Generate AI itineraries with
+                interactive Google Maps and share them via ultra-compressed URLs.
+              </p>
+              <ul class="tags" aria-label="Quick Tripper tags">
+                <li class="tag">Zero-Backend</li>
+                <li class="tag">Google Maps</li>
+              </ul>
+            </div>
+            <div class="actions">
+              <a
+                href="https://gehdoc.github.io/quick-tripper/?utm_source=github_pages_profile&utm_medium=project_card&utm_campaign=portfolio"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+              >
+                <span>Live App →</span>
+              </a>
+              <a
+                href="https://github.com/gehdoc/quick-tripper"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+              >
+                <span>Source</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <h3>VS Code Textile Preview</h3>
+              <p>
+                Rich Textile markup language support for Visual Studio Code with synchronized
+                side-by-side preview, code folding, syntax highlighting, and headline completion.
+              </p>
+              <ul class="tags" aria-label="VS Code Textile Preview tags">
+                <li class="tag">VS Code Extension</li>
+                <li class="tag">Textile</li>
+              </ul>
+            </div>
+            <div class="actions">
+              <a
+                href="https://github.com/gehdoc/vscode-textile-preview"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+              >
+                <span>View on GitHub →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <h3>SFR TV Box Remote</h3>
+              <p>
+                Home Assistant integration for Full-IP control of SFR TV set-top boxes (LaBox, STB7,
+                and STB8) directly over the local network.
+              </p>
+              <ul class="tags" aria-label="SFR TV Box Remote tags">
+                <li class="tag">Home Assistant</li>
+                <li class="tag">Smart Home</li>
+              </ul>
+            </div>
+            <div class="actions">
+              <a
+                href="https://github.com/gehdoc/sfr-tv-box-remote"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+              >
+                <span>View on GitHub →</span>
+              </a>
+            </div>
+          </article>
         </div>
-      </article>
+      </section>
 
       <footer class="more-projects">
-        <p>Looking for more developer tools and open-source projects?</p>
-        <a href="https://github.com/gehdoc?tab=repositories" target="_blank" rel="noopener">
-          Explore all projects on GitHub Profile →
+        <p>Looking for more developer tools and open-source experiments?</p>
+        <a
+          href="https://github.com/gehdoc?tab=repositories"
+          target="_blank"
+          rel="noopener"
+          class="btn"
+        >
+          Explore all repositories on GitHub →
         </a>
       </footer>
     </main>
