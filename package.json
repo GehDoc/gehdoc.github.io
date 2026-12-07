@@ -1,0 +1,31 @@
+{
+  "name": "gehdoc-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal GitHub Pages portfolio site for GehDoc",
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:html": "html-validate \"**/*.html\"",
+    "validate:site": "node scripts/validate-site.mjs",
+    "lint": "npm run lint:html && npm run validate:site",
+    "check": "npm run format:check && npm run lint"
+  },
+  "lint-staged": {
+    "!(google*).html": [
+      "prettier --write",
+      "html-validate"
+    ],
+    "*.{css,js,mjs,json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "html-validate": "^11.27.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2"
+  }
+}
