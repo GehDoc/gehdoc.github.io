@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /svg-to-video/storybook/
+Disallow: /svg-to-video/storybook
 
 Sitemap: https://gehdoc.github.io/sitemap.xml
+Sitemap: https://gehdoc.github.io/svg-to-video/sitemap.xml
