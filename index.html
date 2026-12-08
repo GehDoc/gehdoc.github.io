@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d1a" />
 
     <!-- Page Title (Target: 50-60 Characters) -->
     <title>GehDoc | Developer &amp; SVG / Lottie to Video Tools</title>
@@ -10,7 +11,7 @@
     <!-- Basic Meta Tags -->
     <meta
       name="description"
-      content="Official personal site of GehDoc. Discover featured open-source software like SVG to Video—convert animated SVG (CSS &amp; SMIL) and Lottie (.json) animations into MP4, WebM, APNG, and GIF."
+      content="Personal site of GehDoc, Software Engineer. Convert animated SVG (CSS &amp; SMIL) and Lottie (.json) into MP4, WebM, APNG &amp; GIF with SVG to Video."
     />
     <meta
       name="keywords"
@@ -37,6 +38,7 @@
       content="Explore open-source tools by GehDoc, featuring SVG to Video—convert animated SVG (CSS &amp; SMIL) and Lottie (.json) animations into MP4, WebM, APNG, and GIF."
     />
     <meta property="og:image" content="https://github.com/gehdoc.png" />
+    <meta property="og:image:alt" content="GehDoc profile avatar" />
     <meta property="og:url" content="https://gehdoc.github.io/" />
     <meta property="og:type" content="website" />
 
@@ -55,22 +57,36 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ProfilePage",
+            "@id": "https://gehdoc.github.io/#profile",
+            "url": "https://gehdoc.github.io/",
+            "mainEntity": {
+              "@id": "https://gehdoc.github.io/#person"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "https://gehdoc.github.io/#person",
             "name": "GehDoc",
             "url": "https://gehdoc.github.io/",
             "sameAs": ["https://github.com/gehdoc", "https://github.com/sponsors/gehdoc"],
             "image": "https://github.com/gehdoc.png",
-            "jobTitle": "Software Engineer"
+            "jobTitle": "Software Engineer",
+            "description": "Merging pure imagination with strict architecture."
           },
           {
-            "@type": "SoftwareApplication",
+            "@type": ["SoftwareApplication", "SoftwareSourceCode"],
             "@id": "https://gehdoc.github.io/svg-to-video/#software",
             "name": "SVG to Video",
             "operatingSystem": "Cross-platform",
             "applicationCategory": "DeveloperApplication",
             "description": "Frame-accurate converter for animated SVG (CSS & SMIL) and Lottie (.json) animations to Video (MP4/WebM/MKV/MOV) and Animated Image (APNG/GIF), with serverless Web Studio, CLI automation, and MCP server integration.",
             "url": "https://gehdoc.github.io/svg-to-video/",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
             "author": {
               "@id": "https://gehdoc.github.io/#person"
             },
