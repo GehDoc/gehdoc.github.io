@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
+/** @type {string[]} */
 const errors = [];
 
 /**
@@ -26,7 +27,8 @@ async function validateHtmlJsonLd() {
         errors.push(`index.html: JSON-LD block #${index + 1} needs "@type" or "@graph"`);
       }
     } catch (err) {
-      errors.push(`index.html: invalid JSON-LD block #${index + 1}: ${err.message}`);
+      const message = err instanceof Error ? err.message : String(err);
+      errors.push(`index.html: invalid JSON-LD block #${index + 1}: ${message}`);
     }
   }
 }
