@@ -408,9 +408,10 @@
 
       .lightbox-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px 16px;
       }
 
       .lightbox-title {
@@ -428,27 +429,41 @@
         font-size: 0.88rem;
       }
 
+      .lightbox-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .lightbox-divider {
+        width: 1px;
+        height: 24px;
+        margin: 0 6px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
       .lightbox-close {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
         flex-shrink: 0;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(15, 23, 42, 0.9);
-        color: var(--text);
+        border: 0;
+        background: transparent;
+        color: var(--muted);
         display: grid;
         place-items: center;
         cursor: pointer;
         transition:
-          border-color 0.2s ease,
-          background-color 0.2s ease,
+          color 0.15s ease,
+          background-color 0.15s ease,
           transform 0.15s ease;
       }
 
       .lightbox-close:hover {
-        border-color: var(--border-hover);
-        background: rgba(30, 41, 59, 0.98);
-        transform: translateY(-1px);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+        transform: scale(1.06);
       }
 
       .lightbox-close:focus-visible {
@@ -456,11 +471,17 @@
         outline-offset: 2px;
       }
 
+      .lightbox-close-icon {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
       .lightbox-inner {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
-        max-height: 74vh;
+        max-height: 78vh;
         border-radius: 16px;
         overflow: hidden;
         border: 1px solid rgba(125, 211, 252, 0.28);
@@ -468,14 +489,6 @@
         box-shadow:
           0 0 90px rgba(56, 189, 248, 0.16),
           0 32px 90px rgba(0, 0, 0, 0.78);
-      }
-
-      .lightbox-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 12px;
       }
 
       .lightbox-video,
@@ -705,18 +718,49 @@
             <span class="lightbox-subtitle">· Web Studio Demo</span>
           </div>
 
-          <button type="button" class="lightbox-close" aria-label="Close zoomed video">
-            <svg
-              class="btn-icon"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
+          <div class="lightbox-actions">
+            <a
+              href="https://gehdoc.github.io/svg-to-video/?utm_source=github_pages_profile&utm_medium=featured_project_zoom&utm_campaign=portfolio"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
             >
-              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-linecap="round"></path>
-            </svg>
-          </button>
+              <img
+                src="https://gehdoc.github.io/svg-to-video/favicon.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="btn-icon favicon-icon"
+              />
+              <span>Try Web Studio</span>
+            </a>
+            <a
+              href="https://github.com/gehdoc/svg-to-video"
+              target="_blank"
+              rel="noopener"
+              class="btn"
+            >
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                ></path>
+              </svg>
+              <span>View on GitHub</span>
+            </a>
+            <span class="lightbox-divider" aria-hidden="true"></span>
+            <button type="button" class="lightbox-close" aria-label="Close zoomed video">
+              <svg
+                class="lightbox-close-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="lightbox-inner">
@@ -739,37 +783,6 @@
             width="800"
             height="450"
           />
-        </div>
-
-        <div class="lightbox-footer">
-          <a
-            href="https://gehdoc.github.io/svg-to-video/?utm_source=github_pages_profile&utm_medium=featured_project_zoom&utm_campaign=portfolio"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-          >
-            <img
-              src="https://gehdoc.github.io/svg-to-video/favicon.svg"
-              alt=""
-              width="16"
-              height="16"
-              class="btn-icon favicon-icon"
-            />
-            <span>Try Web Studio</span>
-          </a>
-          <a
-            href="https://github.com/gehdoc/svg-to-video"
-            target="_blank"
-            rel="noopener"
-            class="btn"
-          >
-            <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path
-                d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
-              ></path>
-            </svg>
-            <span>View on GitHub</span>
-          </a>
         </div>
       </div>
     </dialog>
