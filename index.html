@@ -134,6 +134,14 @@
         display: flex;
         flex-direction: column;
         gap: 28px;
+        transition:
+          filter 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      body:has(.video-lightbox[open]) .stage {
+        filter: blur(8px);
+        opacity: 0.45;
       }
 
       .hero {
@@ -331,6 +339,166 @@
         display: block;
       }
 
+      .zoom-trigger {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 12px;
+        border: 0;
+        background: transparent;
+        cursor: zoom-in;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+      }
+
+      .zoom-trigger:focus-visible {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: -2px;
+      }
+
+      .zoom-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(8, 13, 26, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 500;
+        opacity: 0.85;
+        transition:
+          opacity 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .zoom-trigger:hover .zoom-badge,
+      .zoom-trigger:focus-visible .zoom-badge {
+        opacity: 1;
+        border-color: var(--border-hover);
+        transform: translateY(-1px);
+      }
+
+      .video-lightbox {
+        width: min(1120px, 94vw);
+        max-width: none;
+        max-height: 94vh;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        overflow: visible;
+      }
+
+      .video-lightbox::backdrop {
+        background: rgba(4, 7, 15, 0.72);
+        backdrop-filter: blur(12px);
+      }
+
+      .lightbox-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .lightbox-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .lightbox-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+      }
+
+      .lightbox-subtitle {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 0.88rem;
+      }
+
+      .lightbox-close {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      .lightbox-close:hover {
+        border-color: var(--border-hover);
+        background: rgba(30, 41, 59, 0.98);
+        transform: translateY(-1px);
+      }
+
+      .lightbox-close:focus-visible {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
+      }
+
+      .lightbox-inner {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 74vh;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(125, 211, 252, 0.28);
+        background: #060a14;
+        box-shadow:
+          0 0 90px rgba(56, 189, 248, 0.16),
+          0 32px 90px rgba(0, 0, 0, 0.78);
+      }
+
+      .lightbox-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      .lightbox-video,
+      .lightbox-fallback {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #060a14;
+      }
+
+      .lightbox-fallback {
+        display: none;
+      }
+
+      .video-lightbox.use-fallback .lightbox-video {
+        display: none;
+      }
+
+      .video-lightbox.use-fallback .lightbox-fallback {
+        display: block;
+      }
+
       footer.more-projects {
         border-top: 1px solid var(--border);
         padding-top: 22px;
@@ -482,6 +650,25 @@
             width="800"
             height="450"
           />
+          <button type="button" class="zoom-trigger" aria-label="Zoom SVG to Video live demo">
+            <span class="zoom-badge">
+              <svg
+                class="btn-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 2h4v4M14 2l-4.5 4.5M6 14H2v-4M2 14l4.5-4.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <span>Zoom</span>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -503,9 +690,97 @@
       </footer>
     </main>
 
+    <dialog class="video-lightbox" aria-label="SVG to Video demo zoomed view">
+      <div class="lightbox-shell">
+        <div class="lightbox-header">
+          <div class="lightbox-title">
+            <img
+              src="https://gehdoc.github.io/svg-to-video/favicon.svg"
+              alt=""
+              width="20"
+              height="20"
+              class="favicon-icon"
+            />
+            <span>SVG to Video</span>
+            <span class="lightbox-subtitle">· Web Studio Demo</span>
+          </div>
+
+          <button type="button" class="lightbox-close" aria-label="Close zoomed video">
+            <svg
+              class="btn-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-inner">
+          <video
+            class="lightbox-video"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.webm"
+            width="800"
+            height="450"
+            loop
+            muted
+            playsinline
+            controls
+            preload="none"
+            title="SVG to Video Web Studio zoomed demo"
+          ></video>
+          <img
+            class="lightbox-fallback"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.gif"
+            alt="SVG to Video Web Studio zoomed demo"
+            width="800"
+            height="450"
+          />
+        </div>
+
+        <div class="lightbox-footer">
+          <a
+            href="https://gehdoc.github.io/svg-to-video/?utm_source=github_pages_profile&utm_medium=featured_project_zoom&utm_campaign=portfolio"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            <img
+              src="https://gehdoc.github.io/svg-to-video/favicon.svg"
+              alt=""
+              width="16"
+              height="16"
+              class="btn-icon favicon-icon"
+            />
+            <span>Try Web Studio</span>
+          </a>
+          <a
+            href="https://github.com/gehdoc/svg-to-video"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+          >
+            <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path
+                d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+              ></path>
+            </svg>
+            <span>View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
     <script>
       const mediaBox = document.querySelector(".showcase-media");
       const demoVideo = document.querySelector(".demo-video");
+      const zoomTrigger = document.querySelector(".zoom-trigger");
+      const lightbox = document.querySelector(".video-lightbox");
+      const lightboxClose = document.querySelector(".lightbox-close");
+      const lightboxVideo = document.querySelector(".lightbox-video");
 
       if (mediaBox && demoVideo) {
         demoVideo.muted = true;
@@ -529,6 +804,39 @@
         } else {
           demoVideo.addEventListener("loadeddata", ensurePlaying, { once: true });
         }
+      }
+
+      if (zoomTrigger && lightbox && lightboxClose && lightboxVideo) {
+        const openLightbox = () => {
+          const usingFallback = mediaBox?.classList.contains("use-fallback");
+          lightbox.classList.toggle("use-fallback", Boolean(usingFallback));
+          lightbox.showModal();
+          if (!usingFallback) {
+            lightboxVideo.muted = true;
+            if (demoVideo && demoVideo.currentTime > 0.5) {
+              lightboxVideo.currentTime = demoVideo.currentTime;
+            }
+            lightboxVideo.play().catch(() => {
+              lightbox.classList.add("use-fallback");
+            });
+          }
+        };
+
+        const closeLightbox = () => {
+          lightboxVideo.pause();
+          if (lightbox.open) {
+            lightbox.close();
+          }
+        };
+
+        zoomTrigger.addEventListener("click", openLightbox);
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("close", () => lightboxVideo.pause());
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox || event.target.classList.contains("lightbox-shell")) {
+            closeLightbox();
+          }
+        });
       }
 
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
