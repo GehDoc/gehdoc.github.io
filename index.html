@@ -82,22 +82,17 @@
 
     <style>
       :root {
-        --bg: #0b1120;
-        --bg-glow: rgba(56, 189, 248, 0.14);
-        --panel: #111827;
-        --card-featured: linear-gradient(
-          135deg,
-          rgba(56, 189, 248, 0.09) 0%,
-          rgba(17, 24, 39, 0.9) 65%
-        );
+        --bg: #080d1a;
         --text: #f1f5f9;
         --muted: #94a3b8;
         --accent: #7dd3fc;
         --accent-strong: #38bdf8;
         --sponsor: #fb7185;
-        --badge-bg: rgba(125, 211, 252, 0.1);
-        --badge-border: rgba(125, 211, 252, 0.25);
-        --border: rgba(255, 255, 255, 0.09);
+        --glow-1-x: 18%;
+        --glow-1-y: 12%;
+        --glow-2-x: 82%;
+        --glow-2-y: 85%;
+        --border: rgba(255, 255, 255, 0.1);
         --border-hover: rgba(125, 211, 252, 0.55);
       }
 
@@ -111,8 +106,17 @@
         display: grid;
         place-items: center;
         background:
-          radial-gradient(circle at 18% 12%, var(--bg-glow), transparent 42%),
-          radial-gradient(circle at 82% 85%, rgba(244, 63, 94, 0.08), transparent 40%), var(--bg);
+          radial-gradient(
+            circle at var(--glow-1-x) var(--glow-1-y),
+            rgba(56, 189, 248, 0.15),
+            transparent 44%
+          ),
+          radial-gradient(
+            circle at var(--glow-2-x) var(--glow-2-y),
+            rgba(244, 63, 94, 0.09),
+            transparent 42%
+          ),
+          var(--bg);
         color: var(--text);
         font-family:
           system-ui,
@@ -121,17 +125,15 @@
           "Segoe UI",
           Roboto,
           sans-serif;
-        line-height: 1.6;
-        padding: 32px 20px;
+        line-height: 1.55;
+        padding: 24px 32px;
       }
 
-      .container {
-        width: min(780px, 100%);
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 36px 32px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      .stage {
+        width: min(1120px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
       }
 
       .hero {
@@ -140,19 +142,17 @@
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--border);
       }
 
       .identity {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
       }
 
       .avatar {
-        width: 72px;
-        height: 72px;
+        width: 64px;
+        height: 64px;
         border-radius: 50%;
         border: 2px solid var(--accent);
         background: var(--bg);
@@ -160,9 +160,9 @@
       }
 
       .eyebrow {
-        margin: 0 0 4px;
+        margin: 0 0 3px;
         color: var(--accent);
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -170,15 +170,15 @@
 
       h1 {
         margin: 0;
-        font-size: clamp(1.9rem, 4vw, 2.75rem);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
+        font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
       }
 
       .tagline {
-        margin: 6px 0 0;
+        margin: 4px 0 0;
         color: var(--muted);
-        font-size: 0.95rem;
+        font-size: 0.94rem;
       }
 
       nav.links {
@@ -192,9 +192,9 @@
         text-decoration: none;
         border: 1px solid var(--border);
         background: rgba(255, 255, 255, 0.03);
-        padding: 10px 15px;
+        padding: 9px 14px;
         border-radius: 10px;
-        font-size: 0.92rem;
+        font-size: 0.88rem;
         font-weight: 500;
         display: inline-flex;
         align-items: center;
@@ -217,12 +217,15 @@
       }
 
       .btn-primary {
-        border-color: rgba(125, 211, 252, 0.45);
-        background: rgba(56, 189, 248, 0.14);
+        color: #04101d;
+        border-color: var(--accent);
+        background: var(--accent);
+        font-weight: 600;
       }
 
       .btn-primary:hover {
-        background: rgba(56, 189, 248, 0.22);
+        border-color: #bae6fd;
+        background: #bae6fd;
       }
 
       .btn-sponsor:hover {
@@ -251,76 +254,34 @@
         object-fit: contain;
       }
 
-      .section {
-        margin-top: 28px;
+      .project {
+        border-top: 1px solid var(--border);
+        padding-top: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: center;
+        gap: clamp(24px, 3.5vw, 48px);
       }
 
       .section-heading {
-        margin: 0 0 14px;
-        color: var(--muted);
-        font-size: 0.8rem;
+        margin: 0 0 6px;
+        color: var(--accent);
+        font-size: 0.74rem;
         font-weight: 600;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
 
-      .featured-card {
-        background: var(--card-featured);
-        border: 1px solid rgba(125, 211, 252, 0.25);
-        border-radius: 16px;
-        padding: 24px;
-      }
-
-      .featured-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-
-      h3.featured-title {
-        margin: 0;
-        font-size: 1.45rem;
-        letter-spacing: -0.01em;
-      }
-
-      .pill-new {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--accent);
-        background: var(--badge-bg);
-        border: 1px solid var(--badge-border);
+      h2.featured-title {
+        margin: 0 0 12px;
+        font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+        letter-spacing: -0.02em;
       }
 
       .description {
-        margin: 0 0 16px;
+        margin: 0 0 20px;
         color: var(--muted);
-        font-size: 0.97rem;
-      }
-
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 0 0 18px;
-        padding: 0;
-        list-style: none;
-      }
-
-      .tag {
-        font-size: 0.78rem;
-        color: var(--text);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 3px 9px;
+        font-size: 0.96rem;
       }
 
       .actions {
@@ -329,10 +290,50 @@
         gap: 10px;
       }
 
+      .showcase-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow:
+          0 0 90px rgba(56, 189, 248, 0.14),
+          0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .demo-video,
+      .demo-fallback {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+
+      .demo-video {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .demo-video.is-ready {
+        opacity: 1;
+      }
+
+      .demo-fallback {
+        display: none;
+      }
+
+      .showcase-media.use-fallback .demo-video {
+        display: none;
+      }
+
+      .showcase-media.use-fallback .demo-fallback {
+        display: block;
+      }
+
       footer.more-projects {
         border-top: 1px solid var(--border);
-        margin-top: 28px;
-        padding-top: 24px;
+        padding-top: 22px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -343,21 +344,23 @@
       footer.more-projects p {
         margin: 0;
         color: var(--muted);
-        font-size: 0.92rem;
+        font-size: 0.9rem;
       }
 
-      @media (max-width: 600px) {
-        .container {
-          padding: 24px 20px;
+      @media (max-width: 860px) {
+        body {
+          padding: 24px 18px;
         }
-        .featured-card {
-          padding: 20px 18px;
+        .project {
+          grid-template-columns: 1fr;
+          gap: 24px;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .btn,
-        .heart-icon {
+        .heart-icon,
+        .demo-video {
           transition: none;
         }
         .btn:hover {
@@ -367,14 +370,14 @@
     </style>
   </head>
   <body>
-    <main class="container">
+    <main class="stage">
       <header class="hero">
         <div class="identity">
           <img
             src="https://github.com/gehdoc.png"
             alt="GehDoc Avatar"
-            width="72"
-            height="72"
+            width="64"
+            height="64"
             class="avatar"
           />
           <div>
@@ -415,31 +418,17 @@
         </nav>
       </header>
 
-      <section class="section" aria-labelledby="featured-heading">
-        <h2 id="featured-heading" class="section-heading">Featured Project</h2>
-
-        <article class="featured-card">
-          <div class="featured-header">
-            <h3 class="featured-title">SVG to Video</h3>
-            <span class="pill-new">Now adding Lottie (.json) support</span>
-          </div>
-
+      <section class="project" aria-labelledby="featured-heading">
+        <div>
+          <p id="featured-heading" class="section-heading">Featured Project</p>
+          <h2 class="featured-title">SVG to Video</h2>
           <p class="description">
-            <strong>SVG to Video</strong> converts animated vector graphics (<strong>CSS</strong>
-            &amp; <strong>SMIL</strong> SVG) and
-            <strong>Lottie (<code>.json</code>)</strong> animations into
-            <strong>MP4, WebM, MKV, MOV, APNG, and GIF</strong>. Built around a frame-accurate
-            rendering pipeline with a serverless Web Studio, CLI automation, and Model Context
-            Protocol (MCP) server integration.
+            Built to replace brittle screen capture with deterministic, frame-by-frame rendering.
+            Converts animated <strong>SVGs (CSS &amp; SMIL)</strong> and
+            <strong>Lottie (<code>.json</code>)</strong> into
+            <strong>MP4, WebM, MKV, MOV, APNG, and GIF</strong> with true alpha transparency—100% in
+            your browser via WebCodecs or automated through CLI, Docker, and MCP.
           </p>
-
-          <ul class="tags" aria-label="SVG to Video capabilities">
-            <li class="tag">SVG (CSS &amp; SMIL)</li>
-            <li class="tag">Lottie (.json)</li>
-            <li class="tag">Web Studio</li>
-            <li class="tag">CLI &amp; MCP Server</li>
-            <li class="tag">MP4 / WebM / GIF / APNG</li>
-          </ul>
 
           <div class="actions">
             <a
@@ -471,7 +460,29 @@
               <span>View on GitHub</span>
             </a>
           </div>
-        </article>
+        </div>
+
+        <div class="showcase-media">
+          <video
+            class="demo-video"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.webm"
+            width="800"
+            height="450"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            title="SVG to Video Web Studio live demo"
+          ></video>
+          <img
+            class="demo-fallback"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.gif"
+            alt="SVG to Video Web Studio live demo"
+            width="800"
+            height="450"
+          />
+        </div>
       </section>
 
       <footer class="more-projects">
@@ -491,5 +502,34 @@
         </a>
       </footer>
     </main>
+
+    <script>
+      const mediaBox = document.querySelector(".showcase-media");
+      const demoVideo = document.querySelector(".demo-video");
+
+      if (mediaBox && demoVideo) {
+        demoVideo.muted = true;
+        demoVideo.addEventListener("timeupdate", () => {
+          if (demoVideo.currentTime >= 0.5) {
+            demoVideo.classList.add("is-ready");
+          }
+        });
+
+        const ensurePlaying = () => {
+          const p = demoVideo.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              mediaBox.classList.add("use-fallback");
+            });
+          }
+        };
+
+        if (demoVideo.readyState >= 2) {
+          ensurePlaying();
+        } else {
+          demoVideo.addEventListener("loadeddata", ensurePlaying, { once: true });
+        }
+      }
+    </script>
   </body>
 </html>
