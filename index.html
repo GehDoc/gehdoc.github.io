@@ -108,13 +108,13 @@
         background:
           radial-gradient(
             circle at var(--glow-1-x) var(--glow-1-y),
-            rgba(56, 189, 248, 0.15),
-            transparent 44%
+            rgba(56, 189, 248, 0.18),
+            transparent 46%
           ),
           radial-gradient(
             circle at var(--glow-2-x) var(--glow-2-y),
-            rgba(244, 63, 94, 0.09),
-            transparent 42%
+            rgba(244, 63, 94, 0.11),
+            transparent 44%
           ),
           var(--bg);
         color: var(--text);
@@ -529,6 +529,48 @@
         } else {
           demoVideo.addEventListener("loadeddata", ensurePlaying, { once: true });
         }
+      }
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const rootStyle = document.documentElement.style;
+        let currentAngle = -2.356;
+        let targetAngle = currentAngle;
+        let rafId = 0;
+
+        const stepGlow = () => {
+          let diff = targetAngle - currentAngle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+
+          if (Math.abs(diff) < 0.0005) {
+            currentAngle = targetAngle;
+            rafId = 0;
+          } else {
+            currentAngle += diff * 0.08;
+            rafId = requestAnimationFrame(stepGlow);
+          }
+
+          const dx = Math.cos(currentAngle) * 46;
+          const dy = Math.sin(currentAngle) * 52;
+          rootStyle.setProperty("--glow-1-x", `${(50 + dx).toFixed(2)}%`);
+          rootStyle.setProperty("--glow-1-y", `${(50 + dy).toFixed(2)}%`);
+          rootStyle.setProperty("--glow-2-x", `${(50 - dx).toFixed(2)}%`);
+          rootStyle.setProperty("--glow-2-y", `${(50 - dy).toFixed(2)}%`);
+        };
+
+        window.addEventListener(
+          "pointermove",
+          (event) => {
+            const x = event.clientX / window.innerWidth - 0.5;
+            const y = event.clientY / window.innerHeight - 0.5;
+            if (Math.hypot(x, y) < 0.02) return;
+            targetAngle = Math.atan2(y, x);
+            if (!rafId) {
+              rafId = requestAnimationFrame(stepGlow);
+            }
+          },
+          { passive: true }
+        );
       }
     </script>
   </body>
