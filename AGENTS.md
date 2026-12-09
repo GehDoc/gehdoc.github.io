@@ -13,8 +13,9 @@ It is a **zero-runtime-dependency static site**—keep it fast, self-contained, 
 - `sitemap.xml` & `robots.txt`: Search engine discovery and crawl rules.
 - `googleccacb5bf30ac42a1.html`: Google Search Console verification token (**do not modify, format, or delete**).
 - `scripts/validate-site.mjs`: Validates JSON-LD in `index.html`, `sitemap.xml`, and the Google verification file.
-- `tests/*.test.mjs`: Unit tests for `scripts/main.js` executed via `node --test`.
-- `.github/workflows/ci.yml`: Runs `npm run check` (`format:check`, `html-validate`, `eslint`, `validate:site`, `tsc --noEmit`, `node --test`) on every PR and push to `master`.
+- `tests/*.test.mjs`: Unit tests for `scripts/main.js` executed via `node --test` (`happy-dom`).
+- `e2e/*.spec.mjs`: Playwright + Axe accessibility and viewport layout tests (`npm run test:e2e`).
+- `.github/workflows/ci.yml`: Runs `npm run check` and `npm run test:e2e` on every PR and push to `master`.
 
 ## Rules & Conventions
 

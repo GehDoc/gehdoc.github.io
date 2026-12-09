@@ -1,87 +1,55 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { Window } from "happy-dom";
 import { stepAngle, setupDemoPlayback, setupLightbox, setupGlowRotation } from "../scripts/main.js";
 
 /**
- * Minimal fake DOM element for testing browser module helpers in Node.
+ * Create a fresh Happy DOM document containing the interactive portfolio elements.
  */
-class FakeElement {
-  /**
-   * @param {string} tagName
-   */
-  constructor(tagName) {
-    this.tagName = tagName;
-    this.open = false;
-    this.muted = false;
-    this.paused = false;
-    this.readyState = 0;
-    this.currentTime = 0;
-    /** @type {Record<string, ((event?: any) => any)[]>} */
-    this.listeners = {};
-    /** @type {Set<string>} */
-    const classSet = new Set();
-    this.classList = {
-      /** @param {string} name */
-      add: (name) => classSet.add(name),
-      /** @param {string} name */
-      remove: (name) => classSet.delete(name),
-      /** @param {string} name */
-      contains: (name) => classSet.has(name),
-      /** @param {string} name @param {boolean} [force] */
-      toggle: (name, force) => {
-        if (force === true) classSet.add(name);
-        else if (force === false) classSet.delete(name);
-        else if (classSet.has(name)) classSet.delete(name);
-        else classSet.add(name);
-      },
-    };
-  }
+function createTestDom() {
+  const win = new Window({ url: "https://gehdoc.github.io/" });
+  const doc = win.document;
+  doc.body.innerHTML = `
+    <div class="showcase-media">
+      <video class="demo-video"></video>
+      <button type="button" class="zoom-trigger"></button>
+    </div>
+    <dialog class="video-lightbox">
+      <div class="lightbox-shell">
+        <button type="button" class="lightbox-close"></button>
+        <video class="lightbox-video"></video>
+      </div>
+    </dialog>
+  `;
 
-  /**
-   * @param {string} eventName
-   * @param {(event?: any) => any} listener
-   */
-  addEventListener(eventName, listener) {
-    this.listeners[eventName] = this.listeners[eventName] || [];
-    this.listeners[eventName].push(listener);
-  }
+  /** @param {string} selector */
+  const query = (selector) => /** @type {any} */ (doc.querySelector(selector));
 
-  /**
-   * @param {string} eventName
-   * @param {any} [event]
-   */
-  async dispatch(eventName, event = {}) {
-    for (const fn of this.listeners[eventName] || []) {
-      await fn(event);
-    }
-  }
+  const mediaBox = query(".showcase-media");
+  const demoVideo = query(".demo-video");
+  const zoomTrigger = query(".zoom-trigger");
+  const lightbox = query(".video-lightbox");
+  const lightboxClose = query(".lightbox-close");
+  const lightboxVideo = query(".lightbox-video");
 
-  showModal() {
-    this.open = true;
-  }
+  // Happy DOM does not implement top-layer showModal/close or media decoding.
+  lightbox.showModal = () => {
+    lightbox.setAttribute("open", "");
+  };
+  lightbox.close = () => {
+    lightbox.removeAttribute("open");
+    lightbox.dispatchEvent(new win.Event("close"));
+  };
 
-  close() {
-    this.open = false;
-  }
-
-  pause() {
-    this.paused = true;
-  }
-}
-
-function createFakeDocument() {
-  /** @type {Record<string, string>} */
-  const cssVars = {};
   return {
-    cssVars,
-    documentElement: {
-      style: {
-        /** @param {string} key @param {string} value */
-        setProperty: (key, value) => {
-          cssVars[key] = value;
-        },
-      },
-    },
+    win,
+    doc,
+    mediaBox,
+    demoVideo,
+    zoomTrigger,
+    lightbox,
+    lightboxClose,
+    lightboxVideo,
   };
 }
 
@@ -97,102 +65,105 @@ describe("angle interpolation", () => {
   });
 });
 
-describe("interactive setup helpers", () => {
+describe("DOM interactions with happy-dom", () => {
   it("activates GIF fallback when video autoplay is rejected", async () => {
-    const mediaBox = new FakeElement("div");
-    const video = new FakeElement("video");
-    video.readyState = 3;
-    /** @type {any} */ (video).play = () => Promise.reject(new Error("NotAllowedError"));
+    const { win, mediaBox, demoVideo } = createTestDom();
+    Object.defineProperty(demoVideo, "readyState", { value: 3, configurable: true });
+    demoVideo.play = () => Promise.reject(new Error("NotAllowedError"));
 
-    setupDemoPlayback(/** @type {any} */ (mediaBox), /** @type {any} */ (video));
+    setupDemoPlayback(mediaBox, demoVideo);
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    assert.equal(video.muted, true);
+    assert.equal(demoVideo.muted, true);
     assert.equal(mediaBox.classList.contains("use-fallback"), true);
+    await win.close();
   });
 
   it("reveals demo video once playback passes 0.5s", async () => {
-    const mediaBox = new FakeElement("div");
-    const video = new FakeElement("video");
-    video.readyState = 3;
-    /** @type {any} */ (video).play = () => Promise.resolve();
+    const { win, mediaBox, demoVideo } = createTestDom();
+    Object.defineProperty(demoVideo, "readyState", { value: 3, configurable: true });
+    demoVideo.play = () => Promise.resolve();
 
-    setupDemoPlayback(/** @type {any} */ (mediaBox), /** @type {any} */ (video));
-    video.currentTime = 0.6;
-    await video.dispatch("timeupdate");
+    setupDemoPlayback(mediaBox, demoVideo);
+    demoVideo.currentTime = 0.6;
+    demoVideo.dispatchEvent(new win.Event("timeupdate"));
 
-    assert.equal(video.classList.contains("is-ready"), true);
+    assert.equal(demoVideo.classList.contains("is-ready"), true);
+    await win.close();
   });
 
   it("opens lightbox synced to preview timestamp and pauses on close", async () => {
-    const mediaBox = new FakeElement("div");
-    const demoVideo = new FakeElement("video");
+    const { win, mediaBox, demoVideo, zoomTrigger, lightbox, lightboxClose, lightboxVideo } =
+      createTestDom();
+    let paused = false;
     demoVideo.currentTime = 4.2;
-    const zoomTrigger = new FakeElement("button");
-    const lightbox = new FakeElement("dialog");
-    const lightboxClose = new FakeElement("button");
-    const lightboxVideo = new FakeElement("video");
-    /** @type {any} */ (lightboxVideo).play = () => Promise.resolve();
+    lightboxVideo.play = () => Promise.resolve();
+    lightboxVideo.pause = () => {
+      paused = true;
+    };
 
     setupLightbox({
-      mediaBox: /** @type {any} */ (mediaBox),
-      demoVideo: /** @type {any} */ (demoVideo),
-      zoomTrigger: /** @type {any} */ (zoomTrigger),
-      lightbox: /** @type {any} */ (lightbox),
-      lightboxClose: /** @type {any} */ (lightboxClose),
-      lightboxVideo: /** @type {any} */ (lightboxVideo),
+      mediaBox,
+      demoVideo,
+      zoomTrigger,
+      lightbox,
+      lightboxClose,
+      lightboxVideo,
     });
 
-    await zoomTrigger.dispatch("click");
+    zoomTrigger.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
     assert.equal(lightbox.open, true);
     assert.equal(lightboxVideo.currentTime, 4.2);
 
-    await lightboxClose.dispatch("click");
+    lightboxClose.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
     assert.equal(lightbox.open, false);
-    assert.equal(lightboxVideo.paused, true);
+    assert.equal(paused, true);
+    await win.close();
   });
 
-  it("updates glow CSS variables on pointermove when motion is allowed", () => {
-    const doc = createFakeDocument();
-    /** @type {Record<string, (e: any) => void>} */
-    const winListeners = {};
+  it("updates glow CSS variables on pointermove when motion is allowed", async () => {
+    const { win, doc } = createTestDom();
     /** @type {(() => void)[]} */
     const frames = [];
-
-    const fakeWin = {
-      innerWidth: 1000,
-      innerHeight: 1000,
-      matchMedia: () => ({ matches: false }),
-      /** @param {() => void} cb */
-      requestAnimationFrame: (cb) => {
+    Object.defineProperty(win, "matchMedia", {
+      value: () => ({ matches: false }),
+      configurable: true,
+    });
+    Object.defineProperty(win, "requestAnimationFrame", {
+      value: (/** @type {() => void} */ cb) => {
         frames.push(cb);
         return frames.length;
       },
-      /** @param {string} name @param {(e: any) => void} cb */
-      addEventListener: (name, cb) => {
-        winListeners[name] = cb;
-      },
-    };
+      configurable: true,
+    });
+    Object.defineProperty(win, "innerWidth", { value: 1000, configurable: true });
+    Object.defineProperty(win, "innerHeight", { value: 1000, configurable: true });
 
-    setupGlowRotation(/** @type {any} */ (fakeWin), /** @type {any} */ (doc));
-    winListeners.pointermove({ clientX: 900, clientY: 500 });
+    setupGlowRotation(/** @type {any} */ (win), /** @type {any} */ (doc));
+    const pointerEvent = new win.Event("pointermove");
+    Object.assign(pointerEvent, { clientX: 900, clientY: 500 });
+    win.dispatchEvent(pointerEvent);
+
     assert.equal(frames.length, 1);
     frames[0]();
-    assert.ok(doc.cssVars["--glow-1-x"]);
-    assert.ok(doc.cssVars["--glow-2-y"]);
+    assert.notEqual(doc.documentElement.style.getPropertyValue("--glow-1-x"), "");
+    assert.notEqual(doc.documentElement.style.getPropertyValue("--glow-2-y"), "");
+    await win.close();
   });
 
-  it("skips glow listener when prefers-reduced-motion is reduce", () => {
-    const doc = createFakeDocument();
-    let attached = false;
-    const fakeWin = {
-      matchMedia: () => ({ matches: true }),
-      addEventListener: () => {
-        attached = true;
-      },
-    };
+  it("skips glow listener when prefers-reduced-motion is reduce", async () => {
+    const { win, doc } = createTestDom();
+    Object.defineProperty(win, "matchMedia", {
+      value: () => ({ matches: true }),
+      configurable: true,
+    });
 
-    setupGlowRotation(/** @type {any} */ (fakeWin), /** @type {any} */ (doc));
-    assert.equal(attached, false);
+    setupGlowRotation(/** @type {any} */ (win), /** @type {any} */ (doc));
+    const pointerEvent = new win.Event("pointermove");
+    Object.assign(pointerEvent, { clientX: 900, clientY: 500 });
+    win.dispatchEvent(pointerEvent);
+
+    assert.equal(doc.documentElement.style.getPropertyValue("--glow-1-x"), "");
+    await win.close();
   });
 });

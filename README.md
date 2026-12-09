@@ -13,9 +13,10 @@ npm install
 # Run all checks (formatting, HTML & JS lint, site validation, JSDoc typecheck, unit tests)
 npm run check
 
-# Run JS/MJS unit tests or typecheck individually
+# Run JS/MJS unit tests, typecheck, or Playwright A11Y tests individually
 npm test
 npm run typecheck
+npm run test:e2e
 
 # Auto-format files with Prettier
 npm run format

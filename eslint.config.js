@@ -22,12 +22,28 @@ export default [
     },
   },
   {
-    files: ["scripts/*.mjs", "tests/*.mjs", "eslint.config.js"],
+    files: ["scripts/*.mjs", "tests/*.mjs", "eslint.config.js", "playwright.config.mjs"],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: "module",
       globals: {
         ...globals.node,
+      },
+    },
+    rules: {
+      eqeqeq: "error",
+      "no-var": "error",
+      "prefer-const": "error",
+    },
+  },
+  {
+    files: ["e2e/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: "module",
+      globals: {
+        ...globals.node,
+        ...globals.browser,
       },
     },
     rules: {
