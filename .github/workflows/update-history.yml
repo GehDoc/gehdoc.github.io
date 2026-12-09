@@ -1,0 +1,76 @@
+name: Update Project History
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "ISO week to generate or backfill (YYYY-Www). Leave empty for current week."
+        required: false
+        default: ""
+        type: string
+      repos:
+        description: "Comma-separated GitHub repositories (defaults to svg-to-video,quick-tripper)"
+        required: false
+        default: "svg-to-video,quick-tripper"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+concurrency:
+  group: update-project-history
+  cancel-in-progress: false
+
+jobs:
+  update-history:
+    name: Generate Weekly History PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect activity and summarize with GitHub Models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HISTORY_WEEK: ${{ inputs.week }}
+          HISTORY_REPOS: ${{ inputs.repos || 'svg-to-video,quick-tripper' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HISTORY_WEEK" ]; then
+            node scripts/update-history.mjs --previous-week
+          else
+            node scripts/update-history.mjs
+          fi
+
+      - name: Format and verify site checks
+        run: |
+          npm run format
+          npm run check
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(history): update weekly project history"
+          branch: chore/update-project-history
+          delete-branch: true
+          base: master
+          title: "chore(history): update weekly project history"
+          body: |
+            Automated weekly project history update generated from GitHub activity and summarized via GitHub Models.
+
+            - Tracked repos: `${{ inputs.repos || 'svg-to-video,quick-tripper' }}`
+            - Target week: `${{ inputs.week || (github.event_name == 'schedule' && 'previous ISO week' || 'current ISO week') }}`
+            - Verified locally in workflow with `npm run format && npm run check`.

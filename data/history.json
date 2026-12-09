@@ -1,0 +1,122 @@
+{
+  "repos": ["svg-to-video", "quick-tripper"],
+  "entries": [
+    {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "punchline": "SVG to Video brings Lottie (.json) conversion and workerized browser exports.",
+      "projects": [
+        {
+          "repo": "svg-to-video",
+          "summary": "Refactored rendering around an input-agnostic pipeline contract and moved Web Studio compositing and encoding onto a dedicated Web Worker with constant-memory GIF quantization. This groundwork unlocked end-to-end Lottie (.json) animation support across Web Studio, CLI, Docker, and MCP with native FPS detection and strict asset validation.",
+          "releases": [
+            {
+              "version": "v0.47.0",
+              "title": "Lottie (.json) Animation Support Across Web Studio, CLI & MCP",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.47.0"
+            },
+            {
+              "version": "v0.46.0",
+              "title": "Responsive Web Studio Encoding Worker & Bounded-Memory GIF Export",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.46.0"
+            },
+            {
+              "version": "v0.45.0",
+              "title": "Input-Agnostic Animation Pipeline & Format-Aware Telemetry",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.45.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": "2026-W49",
+      "date": "2026-12-06",
+      "punchline": "Mobile transparency preview polish and automated subagent review gates in SVG to Video.",
+      "projects": [
+        {
+          "repo": "svg-to-video",
+          "summary": "Fixed mobile preview transparency with responsive alpha checkerboard backgrounds and smoother navigation back from exports. On the engineering side, integrated mandatory subagent specification and PR review gates into the development workflow before human sign-off.",
+          "releases": [
+            {
+              "version": "v0.44.3",
+              "title": "Dual Subagent Spec & PR Review Gates for SDD",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.44.3"
+            },
+            {
+              "version": "v0.44.2",
+              "title": "Mobile Web Studio Transparency, Navigation & Export Experience Polish",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.44.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": "2026-W48",
+      "date": "2026-11-29",
+      "punchline": "Interactive MCP playgrounds, animation loop controls, and 60% faster CI turnaround.",
+      "projects": [
+        {
+          "repo": "svg-to-video",
+          "summary": "Expanded animation ergonomics with configurable loop counts across Web Studio, CLI, and MCP alongside stricter quality schema bounds and live repository star telemetry. Also launched interactive HuggingFace and Glama MCP playgrounds while parallelizing CI builds to cut PR turnaround by over 60%.",
+          "releases": [
+            {
+              "version": "v0.44.1",
+              "title": "CI Feedback Loop Acceleration & Decoupled Production Verification",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.44.1"
+            },
+            {
+              "version": "v0.44.0",
+              "title": "Interactive MCP Playgrounds, Streamlined Documentation & Studio Splash Modernization",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.44.0"
+            },
+            {
+              "version": "v0.43.0",
+              "title": "Animation Looping Controls & Duration Reset",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.43.0"
+            },
+            {
+              "version": "v0.42.0",
+              "title": "MCP Quality Schema Validation Bounds & Resilient HuggingFace Demo Integration",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.42.0"
+            },
+            {
+              "version": "v0.41.0",
+              "title": "Interactive Star Button, 4-Tier Progressive Header & Semantic Heading Hierarchy",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.41.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": "2026-W47",
+      "date": "2026-11-22",
+      "punchline": "SVG to Video adds bitrate/CRF rate controls; Quick Tripper upgrades CI to Ubuntu 24.04.",
+      "projects": [
+        {
+          "repo": "svg-to-video",
+          "summary": "Exposed granular bitrate, CRF, and quality percentage parameters across video and animated image exports, giving users direct control over output size versus fidelity. Also streamlined MCP Registry commands and containerized SSE transport.",
+          "releases": [
+            {
+              "version": "v0.38.0",
+              "title": "Bitrate, CRF, and Quality Controls for Video and Image Exports",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.38.0"
+            },
+            {
+              "version": "v0.37.1",
+              "title": "Streamline MCP Registry Commands & Containerized SSE Transport",
+              "url": "https://github.com/GehDoc/svg-to-video/releases/tag/v0.37.1"
+            }
+          ]
+        },
+        {
+          "repo": "quick-tripper",
+          "summary": "Updated the continuous integration runner to Ubuntu 24.04, refreshed package dependencies, and updated the project's GitHub Sponsors metadata to keep deployments green.",
+          "releases": []
+        }
+      ]
+    }
+  ]
+}

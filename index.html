@@ -234,6 +234,34 @@
         </div>
       </section>
 
+      <section class="whats-new" aria-labelledby="whats-new-heading">
+        <!-- whats-new:start -->
+        <div class="whats-new-content">
+          <div class="whats-new-meta">
+            <h2 id="whats-new-heading" class="whats-new-label">What's New</h2>
+            <time class="whats-new-date" datetime="2026-12-07">Dec 7, 2026 · 2026-W50</time>
+          </div>
+          <p class="whats-new-punchline">
+            SVG to Video brings Lottie (.json) conversion and workerized browser exports.
+          </p>
+        </div>
+        <!-- whats-new:end -->
+        <button type="button" class="btn history-trigger">
+          <svg
+            class="btn-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6.25"></circle>
+            <path d="M8 4.75V8l2.25 1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>History</span>
+        </button>
+      </section>
+
       <footer class="more-projects">
         <p>Looking for more developer tools and open-source projects?</p>
         <a
@@ -332,6 +360,45 @@
             width="800"
             height="450"
           />
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="history-modal" aria-label="Automated project history">
+      <div class="lightbox-shell">
+        <div class="lightbox-header">
+          <div class="lightbox-title">
+            <svg
+              class="btn-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="8" r="6.25"></circle>
+              <path d="M8 4.75V8l2.25 1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Project History</span>
+            <span class="lightbox-subtitle">· Weekly Highlights</span>
+          </div>
+
+          <button type="button" class="lightbox-close history-close" aria-label="Close history">
+            <svg
+              class="lightbox-close-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="history-panel">
+          <p class="history-status">Loading project history...</p>
         </div>
       </div>
     </dialog>

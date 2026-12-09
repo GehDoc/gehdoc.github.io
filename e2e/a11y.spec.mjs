@@ -32,6 +32,27 @@ test.describe("Homepage Accessibility & Layout", () => {
     await expect(lightbox).toBeHidden();
   });
 
+  test("opens History modal, loads entries, passes A11Y, and closes on Escape", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "History" }).click();
+
+    const historyModal = page.getByRole("dialog", { name: "Automated project history" });
+    await expect(historyModal).toBeVisible();
+    await expect(historyModal.getByText("2026-W50")).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+
+    await page.keyboard.press("Escape");
+    await expect(historyModal).toBeHidden();
+  });
+
   test("fits desktop viewport without vertical scroll and avoids mobile horizontal overflow", async ({
     page,
   }) => {
