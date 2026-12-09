@@ -7,11 +7,15 @@ It is a **zero-runtime-dependency static site**—keep it fast, self-contained, 
 
 ## Repository Structure
 
-- `index.html`: Main landing page, inline styles, SVG icons, Open Graph/Twitter tags, and Schema.org JSON-LD.
+- `index.html`: Main landing page, SVG icons, Open Graph/Twitter tags, and Schema.org JSON-LD.
+- `styles/main.css`: Extracted site stylesheet (layout, glow, lightbox).
+- `scripts/main.js`: Browser ES module driving video playback/fallback, lightbox, and mouse-reactive glow (JSDoc-typed).
 - `sitemap.xml` & `robots.txt`: Search engine discovery and crawl rules.
 - `googleccacb5bf30ac42a1.html`: Google Search Console verification token (**do not modify, format, or delete**).
 - `scripts/validate-site.mjs`: Validates JSON-LD in `index.html`, `sitemap.xml`, and the Google verification file.
-- `.github/workflows/ci.yml`: Runs `npm run check` on every pull request and push to `master`.
+- `tests/*.test.mjs`: Unit tests for `scripts/main.js` executed via `node --test` (`happy-dom`).
+- `e2e/*.spec.mjs`: Playwright + Axe accessibility and viewport layout tests (`npm run test:e2e`).
+- `.github/workflows/ci.yml`: Runs `npm run check` and `npm run test:e2e` on every PR and push to `master`.
 
 ## Rules & Conventions
 

@@ -4,14 +4,19 @@ Personal GitHub Pages portfolio site highlighting open-source projects by **GehD
 
 ## Local Development
 
-The site is pure static HTML/CSS with zero runtime dependencies. Dev tooling is used solely for formatting, linting, and pre-commit/CI validation.
+The site is pure static HTML/CSS/JS with zero runtime dependencies. Dev tooling is used solely for formatting, linting, JSDoc typechecking, unit tests, and CI validation.
 
 ```bash
 # Install dev tooling (also enables Husky pre-commit hooks)
 npm install
 
-# Run all checks (formatting, HTML validation, JSON-LD & sitemap checks)
+# Run all checks (formatting, HTML & JS lint, site validation, JSDoc typecheck, unit tests)
 npm run check
+
+# Run JS/MJS unit tests, typecheck, or Playwright A11Y tests individually
+npm test
+npm run typecheck
+npm run test:e2e
 
 # Auto-format files with Prettier
 npm run format
