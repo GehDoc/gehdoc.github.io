@@ -93,7 +93,100 @@ async function validateSiteVerification() {
   }
 }
 
-await Promise.all([validateHtmlJsonLd(), validateSitemap(), validateSiteVerification()]);
+/**
+ * Validate data/history.json structure, weeks, dates, and URLs.
+ */
+async function validateHistory() {
+  const filename = "data/history.json";
+  if (!existsSync(filename)) {
+    errors.push(`${filename}: file is missing`);
+    return;
+  }
+
+  /** @type {any} */
+  let parsed;
+  try {
+    parsed = JSON.parse(await readFile(filename, "utf8"));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    errors.push(`${filename}: invalid JSON (${message})`);
+    return;
+  }
+
+  if (!Array.isArray(parsed.entries) || parsed.entries.length === 0) {
+    errors.push(`${filename}: expected non-empty "entries" array`);
+    return;
+  }
+
+  const seenWeeks = new Set();
+  for (const [index, entry] of parsed.entries.entries()) {
+    if (!/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(entry.week || "")) {
+      errors.push(`${filename}: entry #${index + 1} has invalid ISO week (${entry.week})`);
+    } else if (seenWeeks.has(entry.week)) {
+      errors.push(`${filename}: duplicate week (${entry.week})`);
+    } else {
+      seenWeeks.add(entry.week);
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date || "")) {
+      errors.push(`${filename}: entry #${index + 1} must have YYYY-MM-DD date (${entry.date})`);
+    }
+
+    if (typeof entry.punchline !== "string" || entry.punchline.trim().length === 0) {
+      errors.push(`${filename}: entry #${index + 1} is missing non-empty punchline`);
+    }
+
+    if (!Array.isArray(entry.projects) || entry.projects.length === 0) {
+      errors.push(`${filename}: entry #${index + 1} must have at least one active project`);
+    } else {
+      for (const [pIndex, project] of entry.projects.entries()) {
+        if (typeof project.repo !== "string" || !project.repo.trim()) {
+          errors.push(`${filename}: entry #${index + 1} project #${pIndex + 1} missing repo`);
+        }
+        if (typeof project.summary !== "string" || !project.summary.trim()) {
+          errors.push(`${filename}: entry #${index + 1} project #${pIndex + 1} missing summary`);
+        }
+        if (!Array.isArray(project.releases)) {
+          errors.push(
+            `${filename}: entry #${index + 1} project #${pIndex + 1} must have a releases array`
+          );
+        } else {
+          for (const [rIndex, rel] of project.releases.entries()) {
+            if (typeof rel.version !== "string" || !rel.version.trim()) {
+              errors.push(
+                `${filename}: entry #${index + 1} project #${pIndex + 1} release #${rIndex + 1} missing version`
+              );
+            }
+            if (typeof rel.title !== "string" || !rel.title.trim()) {
+              errors.push(
+                `${filename}: entry #${index + 1} project #${pIndex + 1} release #${rIndex + 1} missing title`
+              );
+            }
+            try {
+              const url = new URL(rel.url);
+              if (url.protocol !== "https:") {
+                errors.push(
+                  `${filename}: entry #${index + 1} project #${pIndex + 1} release #${rIndex + 1} must use https://`
+                );
+              }
+            } catch {
+              errors.push(
+                `${filename}: entry #${index + 1} project #${pIndex + 1} release #${rIndex + 1} has invalid url`
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+await Promise.all([
+  validateHtmlJsonLd(),
+  validateSitemap(),
+  validateSiteVerification(),
+  validateHistory(),
+]);
 
 if (errors.length > 0) {
   console.error("Site validation failed:");
@@ -103,4 +196,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("Site validation passed (JSON-LD, sitemap.xml, verification file).");
+console.log("Site validation passed (JSON-LD, sitemap.xml, history.json, verification file).");

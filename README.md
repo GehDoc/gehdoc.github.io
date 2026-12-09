@@ -20,6 +20,9 @@ npm run test:e2e
 
 # Auto-format files with Prettier
 npm run format
+
+# Dry-run weekly history generator (optional: --week 2026-W49 --repos svg-to-video,quick-tripper)
+node scripts/update-history.mjs --dry-run
 ```
 
 You can preview the site locally with any static file server, for example:
