@@ -3,8 +3,20 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Homepage Accessibility & Layout", () => {
   test("passes WCAG 2.1 A/AA checks on initial view", async ({ page }) => {
+    /** @type {Error[]} */
+    const pageErrors = [];
+    page.on("pageerror", (err) => pageErrors.push(err));
+
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "GehDoc" })).toBeVisible();
+    await expect(page).toHaveTitle("GehDoc");
+
+    const avatarLoaded = await page.evaluate(() => {
+      const img = /** @type {HTMLImageElement | null} */ (document.querySelector(".avatar"));
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    });
+    expect(avatarLoaded).toBe(true);
+    expect(pageErrors).toEqual([]);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

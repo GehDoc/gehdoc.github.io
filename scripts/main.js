@@ -17,14 +17,24 @@ export function stepAngle(currentAngle, targetAngle, factor = 0.08) {
 }
 
 /**
- * Configure preview video autoplay with seamless GIF fallback when blocked.
+ * Configure preview video autoplay with seamless animated WebP fallback when blocked or unavailable.
  * @param {HTMLElement | null} mediaBox
  * @param {HTMLVideoElement | null} demoVideo
  */
 export function setupDemoPlayback(mediaBox, demoVideo) {
   if (!mediaBox || !demoVideo) return;
 
+  const activateFallback = () => {
+    mediaBox.classList.add("use-fallback");
+  };
+
   demoVideo.muted = true;
+  if (demoVideo.error) {
+    activateFallback();
+    return;
+  }
+
+  demoVideo.addEventListener("error", activateFallback, { once: true });
   demoVideo.addEventListener("timeupdate", () => {
     if (demoVideo.currentTime >= 0.5) {
       demoVideo.classList.add("is-ready");
@@ -68,8 +78,16 @@ export function setupLightbox({
 }) {
   if (!zoomTrigger || !lightbox || !lightboxClose || !lightboxVideo) return;
 
+  const activateLightboxFallback = () => {
+    lightbox.classList.add("use-fallback");
+  };
+
+  lightboxVideo.addEventListener("error", activateLightboxFallback, { once: true });
+
   const openLightbox = () => {
-    const usingFallback = Boolean(mediaBox?.classList.contains("use-fallback"));
+    const usingFallback = Boolean(
+      mediaBox?.classList.contains("use-fallback") || lightboxVideo.error
+    );
     lightbox.classList.toggle("use-fallback", usingFallback);
     lightbox.showModal();
 
@@ -78,9 +96,10 @@ export function setupLightbox({
       if (demoVideo && demoVideo.currentTime > 0.5) {
         lightboxVideo.currentTime = demoVideo.currentTime;
       }
-      lightboxVideo.play().catch(() => {
-        lightbox.classList.add("use-fallback");
-      });
+      const playPromise = lightboxVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(activateLightboxFallback);
+      }
     }
   };
 

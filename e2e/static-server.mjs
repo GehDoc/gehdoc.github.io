@@ -16,6 +16,8 @@ const MIME_TYPES = {
   ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
 };
 
 const server = createServer(async (req, res) => {
@@ -23,7 +25,7 @@ const server = createServer(async (req, res) => {
   const relPath = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const filePath = path.resolve(ROOT, relPath);
 
-  if (!filePath.startsWith(ROOT)) {
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     res.writeHead(403).end("Forbidden");
     return;
   }

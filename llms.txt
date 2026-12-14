@@ -1,0 +1,16 @@
+# GehDoc
+
+> Personal portfolio of GehDoc, Software Engineer. Merging pure imagination with strict architecture.
+
+## Profile & Links
+
+- [Portfolio](https://gehdoc.github.io/): Personal portfolio landing page.
+- [GitHub Profile](https://github.com/gehdoc): Open-source repositories and contributions.
+- [GitHub Sponsors](https://github.com/sponsors/gehdoc): Sponsor open-source work.
+
+## Projects
+
+- [SVG to Video](https://gehdoc.github.io/svg-to-video/): Frame-accurate converter for animated SVGs (CSS & SMIL) and Lottie (`.json`, `.lottie`, `.tgs`) to WebM, MP4, MKV, MOV, WebP, aPNG, and GIF with alpha transparency—client-side Web Studio, CLI, Docker, and MCP server.
+  - [SVG to Video llms.txt](https://gehdoc.github.io/svg-to-video/llms.txt)
+  - [GitHub Repository](https://github.com/gehdoc/svg-to-video)
+- [Quick Tripper](https://gehdoc.github.io/quick-tripper/): Web tool by GehDoc.
