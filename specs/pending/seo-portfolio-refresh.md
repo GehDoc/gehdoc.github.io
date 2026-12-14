@@ -16,6 +16,7 @@ Fix search-engine identity confusion on `gehdoc.github.io` by setting the page t
   - `llms.txt`: Root AI context file summarizing `GehDoc` and linking to `https://gehdoc.github.io/svg-to-video/llms.txt` and `Quick Tripper`.
   - `scripts/main.js` & `tests/main.test.mjs`: Add synchronous `.error` check + `"error"` event fallback to `.use-fallback` in both `setupDemoPlayback` and `setupLightbox`, update stale `"GIF fallback"` comments/test names to WebP, and add unit tests.
   - `scripts/validate-site.mjs`: Validate local same-origin asset existence for favicons, `<picture>` sources, OG/Twitter images, and `gehdoc.github.io` JSON-LD `ImageObject`s (excluding cross-repo `/svg-to-video/` and `/quick-tripper/` URLs), verify JSON-LD `@graph` `@id` references (`#website`, `#profile`, `#person`, `#avatar`, `#preview`, `#software`), and assert `robots.txt` does not disallow `/svg-to-video/storybook`.
+  - `package.json` & `README.md`: Add `"serve": "node e2e/static-server.mjs"` script and document `npm run serve` (`http://127.0.0.1:4173`) for local previewing.
   - `e2e/static-server.mjs` & `e2e/a11y.spec.mjs`: Add `.webp` (`image/webp`) and `.ico` (`image/x-icon`) MIME types, tighten `ROOT + path.sep` containment check, and assert zero `pageerror`s, `<title>GehDoc</title>`, and loaded `.avatar` (`naturalWidth > 0`).
   - Hosted static assets: `favicon.ico`, `favicon-48x48.png`, `favicon-96x96.png`, `icon-192x192.png`, `apple-touch-icon.png`, `assets/avatar.png` (`460x460`), `assets/avatar-128.webp`, `assets/social-preview.png` (`1200x630`).
 - **Static-Site & Dependency Budget**: Zero runtime or dev dependencies added.
@@ -121,3 +122,4 @@ _Reviewed by: Principal Frontend & SEO PR Reviewer (`daa283ee-1daa-4e71-a457-539
 - _2026-12-14: Incorporated Principal DevEx & Technical SEO Reviewer (`56402981-be1d-4e39-b6bb-43f6620cfcd1`) recommendations; developer approved kickoff with `llms.txt` included and `"GehDoc — Software Engineer"` for `og:title` / `twitter:title`._
 - _2026-12-14: Implemented all code, asset, validation, and test updates; verified `npm run check`, `npm run test:e2e`, and live URLs._
 - _2026-12-14: Completed Subagent PR Review (`daa283ee-1daa-4e71-a457-5391e9bab31d`, `🟢 Ready for Human Review`), applied minor validation/lightbox polish, and moved spec to `🟡 To be reviewed`._
+- _2026-12-14: Added `npm run serve` (`node e2e/static-server.mjs`) to `package.json` and documented it in `README.md`._

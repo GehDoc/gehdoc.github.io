@@ -6,6 +6,7 @@
   "description": "Personal GitHub Pages portfolio site for GehDoc",
   "scripts": {
     "prepare": "husky",
+    "serve": "node e2e/static-server.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:html": "html-validate \"**/*.html\"",
