@@ -1,7 +1,7 @@
 # Spec: Portfolio SEO, Hosted Favicon/Preview & SVG to Video Refresh
 
 **GitHub Issue**: N/A
-**Status**: 🟡 To be reviewed
+**Status**: 🟢 Completed
 
 ## 🎯 Objective
 
@@ -123,3 +123,4 @@ _Reviewed by: Principal Frontend & SEO PR Reviewer (`daa283ee-1daa-4e71-a457-539
 - _2026-12-14: Implemented all code, asset, validation, and test updates; verified `npm run check`, `npm run test:e2e`, and live URLs._
 - _2026-12-14: Completed Subagent PR Review (`daa283ee-1daa-4e71-a457-5391e9bab31d`, `🟢 Ready for Human Review`), applied minor validation/lightbox polish, and moved spec to `🟡 To be reviewed`._
 - _2026-12-14: Added `npm run serve` (`node e2e/static-server.mjs`) to `package.json` and documented it in `README.md`._
+- _2026-12-14: Developer approved PR #16; spec archived to `specs/completed/seo-portfolio-refresh.md` (`🟢 Completed`)._
