@@ -4,5 +4,5 @@ Follow [AGENTS.md](./AGENTS.md) and [README.md](./README.md) for all architectur
 
 Before finishing any edit:
 
-- Run `npm run check` and confirm all checks pass.
+- Run `npm run check` (and `npm run test:e2e` when HTML/CSS/JS changes) and confirm all checks pass.
 - Do not modify `googleccacb5bf30ac42a1.html`.

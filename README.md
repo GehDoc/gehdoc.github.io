@@ -30,7 +30,8 @@ npx serve .
 
 ## Contributing
 
-- `master` is protected: open a branch and submit a Pull Request.
+- `master` is protected: open a branch from `master` and submit a Pull Request.
+- Changes follow a lightweight Spec-Driven Development (SDD) workflow (`specs/pending/` ➔ `specs/completed/`).
 - Pre-commit hooks (`husky` + `lint-staged`) automatically format and lint staged files.
-- GitHub Actions runs `npm run check` on all PRs targeting `master`.
-- See [AGENTS.md](./AGENTS.md) for repo conventions and SEO/validation guidelines.
+- GitHub Actions runs `npm run check` and `npm run test:e2e` on all PRs targeting `master`.
+- See [CONTRIBUTING.md](./CONTRIBUTING.md) and [AGENTS.md](./AGENTS.md) for SDD workflow, commit conventions, and SEO/validation guidelines.
