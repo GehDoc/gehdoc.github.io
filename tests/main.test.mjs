@@ -66,7 +66,7 @@ describe("angle interpolation", () => {
 });
 
 describe("DOM interactions with happy-dom", () => {
-  it("activates GIF fallback when video autoplay is rejected", async () => {
+  it("activates WebP fallback when video autoplay is rejected", async () => {
     const { win, mediaBox, demoVideo } = createTestDom();
     Object.defineProperty(demoVideo, "readyState", { value: 3, configurable: true });
     demoVideo.play = () => Promise.reject(new Error("NotAllowedError"));
@@ -89,6 +89,40 @@ describe("DOM interactions with happy-dom", () => {
     demoVideo.dispatchEvent(new win.Event("timeupdate"));
 
     assert.equal(demoVideo.classList.contains("is-ready"), true);
+    await win.close();
+  });
+
+  it("activates WebP fallback when demoVideo already has an error or emits error", async () => {
+    const first = createTestDom();
+    Object.defineProperty(first.demoVideo, "error", { value: { code: 4 }, configurable: true });
+    setupDemoPlayback(first.mediaBox, first.demoVideo);
+    assert.equal(first.mediaBox.classList.contains("use-fallback"), true);
+    await first.win.close();
+
+    const second = createTestDom();
+    setupDemoPlayback(second.mediaBox, second.demoVideo);
+    second.demoVideo.dispatchEvent(new second.win.Event("error"));
+    assert.equal(second.mediaBox.classList.contains("use-fallback"), true);
+    await second.win.close();
+  });
+
+  it("activates lightbox WebP fallback on video error", async () => {
+    const { win, mediaBox, demoVideo, zoomTrigger, lightbox, lightboxClose, lightboxVideo } =
+      createTestDom();
+    lightboxVideo.play = () => Promise.resolve();
+
+    setupLightbox({
+      mediaBox,
+      demoVideo,
+      zoomTrigger,
+      lightbox,
+      lightboxClose,
+      lightboxVideo,
+    });
+
+    zoomTrigger.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+    lightboxVideo.dispatchEvent(new win.Event("error"));
+    assert.equal(lightbox.classList.contains("use-fallback"), true);
     await win.close();
   });
 

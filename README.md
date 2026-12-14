@@ -22,10 +22,10 @@ npm run test:e2e
 npm run format
 ```
 
-You can preview the site locally with any static file server, for example:
+You can preview the site locally at `http://127.0.0.1:4173` using the built-in static server:
 
 ```bash
-npx serve .
+npm run serve
 ```
 
 ## Contributing

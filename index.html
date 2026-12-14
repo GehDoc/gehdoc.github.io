@@ -6,17 +6,17 @@
     <meta name="theme-color" content="#080d1a" />
     <meta name="msvalidate.01" content="9134FFCE0991460F529B10A83BDC4659" />
 
-    <!-- Page Title (Target: 50-60 Characters) -->
-    <title>GehDoc | Developer &amp; SVG / Lottie to Video Tools</title>
+    <!-- Page Title -->
+    <title>GehDoc</title>
 
     <!-- Basic Meta Tags -->
     <meta
       name="description"
-      content="Personal site of GehDoc, Software Engineer. Convert animated SVG (CSS &amp; SMIL) and Lottie (.json) into MP4, WebM, APNG &amp; GIF with SVG to Video."
+      content="Personal site of GehDoc, Software Engineer. Featuring SVG to Video—convert animated SVGs and Lottie (.json, .lottie, .tgs) to WebM, MP4, WebP, aPNG &amp; GIF."
     />
     <meta
       name="keywords"
-      content="GehDoc, SVG to Video, Lottie to Video, Lottie JSON to MP4, convert SVG to MP4, SVG animation to WebM, GIF converter, MCP server, open source developer"
+      content="GehDoc, Software Engineer, SVG to Video, Lottie to Video, dotLottie, TGS, animated WebP, aPNG, GIF converter, SVG to MP4, SVG to WebM, alpha transparency, WebCodecs, MCP server, open source developer"
     />
     <meta name="author" content="GehDoc" />
     <meta name="robots" content="index, follow" />
@@ -25,32 +25,44 @@
     <link rel="canonical" href="https://gehdoc.github.io/" />
 
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/png" href="https://github.com/gehdoc.png" />
-    <link rel="apple-touch-icon" href="https://github.com/gehdoc.png" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:site_name" content="GehDoc Portfolio" />
-    <meta
-      property="og:title"
-      content="GehDoc | Developer Profile &amp; SVG / Lottie to Video Tools"
-    />
+    <meta property="og:site_name" content="GehDoc" />
+    <meta property="og:title" content="GehDoc — Software Engineer" />
     <meta
       property="og:description"
-      content="Explore open-source tools by GehDoc, featuring SVG to Video—convert animated SVG (CSS &amp; SMIL) and Lottie (.json) animations into MP4, WebM, APNG, and GIF."
+      content="Personal portfolio of GehDoc, Software Engineer. Featuring SVG to Video—convert CSS/SMIL SVGs and Lottie (.json, .lottie, .tgs) to WebM, MP4, MKV, MOV, WebP, aPNG &amp; GIF."
     />
-    <meta property="og:image" content="https://github.com/gehdoc.png" />
-    <meta property="og:image:alt" content="GehDoc profile avatar" />
+    <meta property="og:image" content="https://gehdoc.github.io/assets/social-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="GehDoc — Software Engineer portfolio card with profile avatar"
+    />
     <meta property="og:url" content="https://gehdoc.github.io/" />
-    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:username" content="GehDoc" />
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="GehDoc | Developer Profile &amp; SVG / Lottie to Video" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GehDoc — Software Engineer" />
     <meta
       name="twitter:description"
-      content="Discover SVG to Video (with CSS/SMIL SVG and Lottie JSON support) and developer tools built by GehDoc on GitHub."
+      content="Personal portfolio of GehDoc, Software Engineer. Featuring SVG to Video (CSS/SMIL SVG &amp; Lottie to WebM, MP4, WebP, aPNG &amp; GIF)."
     />
-    <meta name="twitter:image" content="https://github.com/gehdoc.png" />
+    <meta name="twitter:image" content="https://gehdoc.github.io/assets/social-preview.png" />
+    <meta
+      name="twitter:image:alt"
+      content="GehDoc — Software Engineer portfolio card with profile avatar"
+    />
 
     <!-- Schema.org JSON-LD (Structured Data for Search Engines) -->
     <script type="application/ld+json">
@@ -58,31 +70,73 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://gehdoc.github.io/#website",
+            "name": "GehDoc",
+            "url": "https://gehdoc.github.io/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://gehdoc.github.io/#person"
+            }
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://gehdoc.github.io/#preview",
+            "url": "https://gehdoc.github.io/assets/social-preview.png",
+            "contentUrl": "https://gehdoc.github.io/assets/social-preview.png",
+            "width": 1200,
+            "height": 630,
+            "caption": "GehDoc — Software Engineer"
+          },
+          {
             "@type": "ProfilePage",
             "@id": "https://gehdoc.github.io/#profile",
             "url": "https://gehdoc.github.io/",
+            "name": "GehDoc",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://gehdoc.github.io/#website"
+            },
             "mainEntity": {
               "@id": "https://gehdoc.github.io/#person"
-            }
+            },
+            "primaryImageOfPage": {
+              "@id": "https://gehdoc.github.io/#preview"
+            },
+            "thumbnailUrl": "https://gehdoc.github.io/assets/avatar.png"
           },
           {
             "@type": "Person",
             "@id": "https://gehdoc.github.io/#person",
             "name": "GehDoc",
+            "alternateName": "gehdoc",
             "url": "https://gehdoc.github.io/",
             "sameAs": ["https://github.com/gehdoc", "https://github.com/sponsors/gehdoc"],
-            "image": "https://github.com/gehdoc.png",
+            "image": {
+              "@type": "ImageObject",
+              "@id": "https://gehdoc.github.io/#avatar",
+              "url": "https://gehdoc.github.io/assets/avatar.png",
+              "contentUrl": "https://gehdoc.github.io/assets/avatar.png",
+              "width": 460,
+              "height": 460,
+              "caption": "GehDoc"
+            },
             "jobTitle": "Software Engineer",
-            "description": "Merging pure imagination with strict architecture."
+            "description": "Merging pure imagination with strict architecture.",
+            "mainEntityOfPage": {
+              "@id": "https://gehdoc.github.io/#profile"
+            }
           },
           {
             "@type": ["SoftwareApplication", "SoftwareSourceCode"],
             "@id": "https://gehdoc.github.io/svg-to-video/#software",
             "name": "SVG to Video",
             "operatingSystem": "Cross-platform",
-            "applicationCategory": "DeveloperApplication",
-            "description": "Frame-accurate converter for animated SVG (CSS & SMIL) and Lottie (.json) animations to Video (MP4/WebM/MKV/MOV) and Animated Image (APNG/GIF), with serverless Web Studio, CLI automation, and MCP server integration.",
+            "applicationCategory": "MultimediaApplication",
+            "description": "Frame-accurate converter for animated SVG (CSS & SMIL) and Lottie (.json, .lottie, .tgs) animations to Video (WebM, MP4, MKV, MOV) and Animated Image (WebP, aPNG, GIF) with alpha transparency—100% in-browser Web Studio, CLI, Docker, and MCP server.",
             "url": "https://gehdoc.github.io/svg-to-video/",
+            "image": "https://gehdoc.github.io/svg-to-video/icon-192x192.png",
+            "screenshot": "https://gehdoc.github.io/svg-to-video/assets/social-preview.png",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -103,13 +157,16 @@
     <main class="stage">
       <header class="hero">
         <div class="identity">
-          <img
-            src="https://github.com/gehdoc.png"
-            alt="GehDoc Avatar"
-            width="64"
-            height="64"
-            class="avatar"
-          />
+          <picture>
+            <source srcset="./assets/avatar-128.webp" type="image/webp" />
+            <img
+              src="./assets/avatar.png"
+              alt="GehDoc Avatar"
+              width="64"
+              height="64"
+              class="avatar"
+            />
+          </picture>
           <div>
             <p class="eyebrow">Software Engineer</p>
             <h1>GehDoc</h1>
@@ -153,11 +210,10 @@
           <p id="featured-heading" class="section-heading">Featured Project</p>
           <h2 class="featured-title">SVG to Video</h2>
           <p class="description">
-            Built to replace brittle screen capture with deterministic, frame-by-frame rendering.
-            Converts animated <strong>SVGs (CSS &amp; SMIL)</strong> and
-            <strong>Lottie (<code>.json</code>)</strong> into
-            <strong>MP4, WebM, MKV, MOV, APNG, and GIF</strong> with true alpha transparency—100% in
-            your browser via WebCodecs or automated through CLI, Docker, and MCP.
+            Frame-accurate converter for animated <strong>SVGs (CSS &amp; SMIL)</strong> and
+            <strong>Lottie (<code>.json</code>, <code>.lottie</code>, <code>.tgs</code>)</strong>.
+            Export to <strong>WebM, MP4, MKV, MOV, WebP, aPNG, and GIF</strong> with true alpha
+            transparency—100% client-side in your browser, or automated via CLI, Docker, and MCP.
           </p>
 
           <div class="actions">
@@ -207,7 +263,7 @@
           ></video>
           <img
             class="demo-fallback"
-            src="https://gehdoc.github.io/svg-to-video/assets/demo.gif"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.webp"
             alt="SVG to Video Web Studio live demo"
             width="800"
             height="450"
@@ -327,7 +383,7 @@
           ></video>
           <img
             class="lightbox-fallback"
-            src="https://gehdoc.github.io/svg-to-video/assets/demo.gif"
+            src="https://gehdoc.github.io/svg-to-video/assets/demo.webp"
             alt="SVG to Video Web Studio zoomed demo"
             width="800"
             height="450"

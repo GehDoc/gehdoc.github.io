@@ -174,9 +174,16 @@ footer.more-projects {
   gap: 16px;
 }
 
+.identity picture {
+  display: block;
+  flex-shrink: 0;
+}
+
 .avatar {
+  display: block;
   width: 64px;
   height: 64px;
+  object-fit: cover;
   border-radius: 50%;
   border: 2px solid var(--accent);
   background: var(--bg);
